@@ -186,6 +186,24 @@
         hash = "sha256-pUuMH2HeAbGrlGWJqgFYId0RCTVEcCJJ0gq6VpE8aLs=";
       };
     };
+    # Linux x86_64 ROCm 7.2 (adds gfx1150/gfx1151 code objects for RDNA 3.5)
+    rocm72 = {
+      torch = {
+        version = "2.12.1";
+        url = "https://download.pytorch.org/whl/rocm7.2/torch-2.12.1%2Brocm7.2-cp312-cp312-manylinux_2_28_x86_64.whl";
+        hash = "sha256-ejSaVHVgeuZNKE22czoqAlXK2fPkDzH2u/AraZRpKKI=";
+      };
+      torchvision = {
+        version = "0.27.1";
+        url = "https://download.pytorch.org/whl/rocm7.2/torchvision-0.27.1%2Brocm7.2-cp312-cp312-manylinux_2_28_x86_64.whl";
+        hash = "sha256-gbFcS4+madXlPXmXoI0yz4BNk+nR4tdeA9eqI0QR3as=";
+      };
+      torchaudio = {
+        version = "2.11.0";
+        url = "https://download.pytorch.org/whl/rocm7.2/torchaudio-2.11.0%2Brocm7.2-cp312-cp312-manylinux_2_28_x86_64.whl";
+        hash = "sha256-4DFtk4NGz6T/BLkUBakezFC9GHgQI+yldjt58Pe5vIw=";
+      };
+    };
     # Linux x86_64 Intel XPU (oneAPI / SYCL)
     # In-tree PyTorch XPU — no IPEX needed. Targets Arc A/B series and
     # Core Ultra (Meteor Lake+) iGPUs. Older Xe-LP iGPUs (UHD 770) are

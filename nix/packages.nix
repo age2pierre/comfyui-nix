@@ -227,8 +227,8 @@ let
         ++ lib.optionals (ps ? rich && available ps.rich) [ ps.rich ]
         ++ lib.optionals (ps ? "comfy-cli" && available ps."comfy-cli") [ ps."comfy-cli" ]
         # Linux-only packages (CUDA dependencies)
-        ++ lib.optionals (pkgs.stdenv.isLinux && ps ? bitsandbytes) [ ps.bitsandbytes ]
-        ++ lib.optionals (pkgs.stdenv.isLinux && ps ? xformers) [ ps.xformers ]
+        ++ lib.optionals (pkgs.stdenv.isLinux && !useRocm && ps ? bitsandbytes) [ ps.bitsandbytes ]
+        ++ lib.optionals (pkgs.stdenv.isLinux && !useRocm && ps ? xformers) [ ps.xformers ]
         ++ lib.optionals (pkgs.stdenv.isLinux && ps ? triton && available ps.triton) [ ps.triton ]
         # Face analysis packages - work on all platforms (insightface override removes mxnet)
         ++ lib.optionals (ps ? insightface) [ ps.insightface ]
@@ -456,10 +456,10 @@ let
             ln -sfn "${customNodes.gguf}" "$BASE_DIR/custom_nodes/ComfyUI-GGUF"
             ln -sfn "${customNodes.ltxvideo}" "$BASE_DIR/custom_nodes/ComfyUI-LTXVideo"
             ln -sfn "${customNodes.florence2}" "$BASE_DIR/custom_nodes/ComfyUI-Florence2"
-            # bitsandbytes requires CUDA (Linux-only)
-            if [[ "$(uname)" != "Darwin" ]]; then
+            # bitsandbytes requires CUDA (Linux-only, not on ROCm)
+            ${lib.optionalString (!useRocm && !pkgs.stdenv.isDarwin) ''
               ln -sfn "${customNodes.bitsandbytes-nf4}" "$BASE_DIR/custom_nodes/ComfyUI_bitsandbytes_NF4"
-            fi
+            ''}
             ln -sfn "${customNodes.x-flux}" "$BASE_DIR/custom_nodes/x-flux-comfyui"
             ln -sfn "${customNodes.mmaudio}" "$BASE_DIR/custom_nodes/ComfyUI-MMAudio"
             # PuLID - face ID for consistent face generation
@@ -634,6 +634,18 @@ let
           export OverrideDefaultFP64Settings=1
           export IGC_EnableDPEmulation=1
         fi
+      ''}
+
+      ${lib.optionalString useRocm ''
+        # =====================================================================
+        # AMD ROCm runtime setup
+        # =====================================================================
+        # RDNA 3.5 APUs (gfx1150 / Radeon 890M) need the gfx version override so
+        # the ROCm 7.2 runtime dispatches the correct code objects. Without it the
+        # runtime may fail to identify the arch and SEGV during kernel launch.
+        # HSA_ENABLE_SDMA=0 works around VAE decode artifacts on APU configurations.
+        export HSA_OVERRIDE_GFX_VERSION="''${HSA_OVERRIDE_GFX_VERSION:-11.5.0}"
+        export HSA_ENABLE_SDMA="''${HSA_ENABLE_SDMA:-0}"
       ''}
 
             # Open browser if requested (background, after short delay)
