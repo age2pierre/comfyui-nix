@@ -376,11 +376,11 @@
     };
 
     gguf = {
-      version = "git-2026-02-04-6ea2651e7df6";
+      version = "git-01f8845bf30d";
       owner = "city96";
       repo = "ComfyUI-GGUF";
-      rev = "6ea2651e7df66d7585f6ffee804b20e92fb38b8a";
-      hash = "sha256-/ZwecgxTTMo9J1whdEJci8lEkOy/yP+UmjbpOAA3BvU=";
+      rev = "01f8845bf30d89fff293c7bd50187bc59d9d53ea";
+      hash = "sha256-KOhmFyLjCz0nQnH68ScMg35IQvJe1WTSeKoydZ144mI=";
     };
 
     ltxvideo = {
@@ -437,6 +437,37 @@
       repo = "ComfyUI-WanVideoWrapper";
       rev = "df8f3e49daaad117cf3090cc916c83f3d001494c";
       hash = "sha256-nfKQAojS5HsvXNa1vw1Dz9R/vNZxyRYI5CFp/WnjZ4k=";
+    };
+    controlnet-aux = {
+      version = "git-83463c2e4b04";
+      owner = "Fannovel16";
+      repo = "comfyui_controlnet_aux";
+      rev = "83463c2e4b04e729268e57f638b4212e0da4badc";
+      hash = "sha256-DPK74Da6J1yVN4te6euGVhrC32wb26BW18wH6WFl0h4=";
+    };
+
+    ipadapter-plus = {
+      version = "git-b188a6cb39b5";
+      owner = "cubiq";
+      repo = "ComfyUI_IPAdapter_plus";
+      rev = "b188a6cb39b512a9c6da7235b880af42c78ccd0d";
+      hash = "sha256-PeJ+V0I+soHXwZhrXpJ2lQnB0GloKQImUQt28OLVIm8=";
+    };
+
+    tooling-nodes = {
+      version = "git-5d3194f4d415";
+      owner = "Acly";
+      repo = "comfyui-tooling-nodes";
+      rev = "5d3194f4d4158ab31df7a060e1e4c56fa03f320c";
+      hash = "sha256-1XesupLKvy2MS4TUpDzaLrP/14JdUeyng14z49PZ8b4=";
+    };
+
+    inpaint-nodes = {
+      version = "git-12937559e1ae";
+      owner = "Acly";
+      repo = "comfyui-inpaint-nodes";
+      rev = "12937559e1aea4bb073e9e82f915d1dab92f248b";
+      hash = "sha256-HmQ6++AB1r5L9VFnATAxaLfIF3C6PkNrWdT+UhaHDBM=";
     };
   };
 }

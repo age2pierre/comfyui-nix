@@ -372,7 +372,7 @@ let
             # Create directory structure (idempotent)
             mkdir -p "$BASE_DIR"/{models,output,input,user,custom_nodes,temp,web}
             mkdir -p "$BASE_DIR/web/extensions"
-            mkdir -p "$BASE_DIR/models"/{checkpoints,loras,vae,controlnet,embeddings,upscale_models,clip,clip_vision,diffusion_models,text_encoders,unet,configs,diffusers,vae_approx,gligen,hypernetworks,photomaker,style_models,classifiers,t2i_adapter}
+            mkdir -p "$BASE_DIR/models"/{checkpoints,loras,vae,controlnet,embeddings,upscale_models,clip,clip_vision,diffusion_models,text_encoders,unet,configs,diffusers,vae_approx,gligen,hypernetworks,photomaker,style_models,classifiers,t2i_adapter,ipadapter,inpaint,model_patches}
 
             # Expose base dir for custom nodes that need a writable location (Nix store is read-only)
             export COMFYUI_BASE_DIR="$BASE_DIR"
@@ -431,7 +431,7 @@ let
 
             # Link our bundled custom nodes
             # Remove stale directories if they exist but aren't symlinks
-            for node_dir in "model_downloader" "ComfyUI-Impact-Pack" "rgthree-comfy" "ComfyUI-KJNodes" "ComfyUI-GGUF" "ComfyUI-LTXVideo" "ComfyUI-Florence2" "ComfyUI_bitsandbytes_NF4" "x-flux-comfyui" "ComfyUI-MMAudio" "PuLID_ComfyUI" "ComfyUI-WanVideoWrapper"; do
+            for node_dir in "model_downloader" "ComfyUI-Impact-Pack" "rgthree-comfy" "ComfyUI-KJNodes" "ComfyUI-GGUF" "ComfyUI-LTXVideo" "ComfyUI-Florence2" "ComfyUI_bitsandbytes_NF4" "x-flux-comfyui" "ComfyUI-MMAudio" "PuLID_ComfyUI" "ComfyUI-WanVideoWrapper" "comfyui_controlnet_aux" "ComfyUI_IPAdapter_plus" "comfyui-tooling-nodes" "comfyui-inpaint-nodes"; do
               if [[ -e "$BASE_DIR/custom_nodes/$node_dir" && ! -L "$BASE_DIR/custom_nodes/$node_dir" ]]; then
                 rm -rf "$BASE_DIR/custom_nodes/$node_dir"
               fi
@@ -466,6 +466,11 @@ let
             # Works on all platforms: Linux uses CUDA, macOS uses CoreML via onnxruntime
             ln -sfn "${customNodes.pulid}" "$BASE_DIR/custom_nodes/PuLID_ComfyUI"
             ln -sfn "${customNodes.wanvideo}" "$BASE_DIR/custom_nodes/ComfyUI-WanVideoWrapper"
+            # krita-ai-diffusion required custom nodes
+            ln -sfn "${customNodes.controlnet-aux}" "$BASE_DIR/custom_nodes/comfyui_controlnet_aux"
+            ln -sfn "${customNodes.ipadapter-plus}" "$BASE_DIR/custom_nodes/ComfyUI_IPAdapter_plus"
+            ln -sfn "${customNodes.tooling-nodes}" "$BASE_DIR/custom_nodes/comfyui-tooling-nodes"
+            ln -sfn "${customNodes.inpaint-nodes}" "$BASE_DIR/custom_nodes/comfyui-inpaint-nodes"
 
             # Create default ComfyUI-Manager config if it doesn't exist
             # Note: Manager moved config from user/default/ComfyUI-Manager to user/__manager

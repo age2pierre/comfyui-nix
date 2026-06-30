@@ -458,6 +458,131 @@ let
     };
   };
 
+  # comfyui_controlnet_aux - ControlNet preprocessors (required by krita-ai-diffusion)
+  controlnet-aux = pkgs.stdenv.mkDerivation {
+    pname = "comfyui-controlnet-aux";
+    version = versions.customNodes.controlnet-aux.version;
+
+    src = pkgs.fetchFromGitHub {
+      owner = versions.customNodes.controlnet-aux.owner;
+      repo = versions.customNodes.controlnet-aux.repo;
+      rev = versions.customNodes.controlnet-aux.rev;
+      hash = versions.customNodes.controlnet-aux.hash;
+    };
+
+    dontBuild = true;
+    dontConfigure = true;
+
+    installPhase = ''
+      runHook preInstall
+      mkdir -p $out
+      cp -r . $out/
+      runHook postInstall
+    '';
+
+    # No additional Python dependencies: controlnet_aux, einops, pillow, scipy,
+    # etc. are already provided by the comfyui-nix Python runtime.
+    passthru.pythonDeps = ps: [ ];
+
+    meta = with lib; {
+      description = "ControlNet preprocessors for ComfyUI";
+      homepage = "https://github.com/Fannovel16/comfyui_controlnet_aux";
+      license = licenses.gpl3;
+    };
+  };
+
+  # ComfyUI_IPAdapter_plus - IP-Adapter models (required by krita-ai-diffusion)
+  ipadapter-plus = pkgs.stdenv.mkDerivation {
+    pname = "comfyui-ipadapter-plus";
+    version = versions.customNodes.ipadapter-plus.version;
+
+    src = pkgs.fetchFromGitHub {
+      owner = versions.customNodes.ipadapter-plus.owner;
+      repo = versions.customNodes.ipadapter-plus.repo;
+      rev = versions.customNodes.ipadapter-plus.rev;
+      hash = versions.customNodes.ipadapter-plus.hash;
+    };
+
+    dontBuild = true;
+    dontConfigure = true;
+
+    installPhase = ''
+      runHook preInstall
+      mkdir -p $out
+      cp -r . $out/
+      runHook postInstall
+    '';
+
+    passthru.pythonDeps = ps: [ ];
+
+    meta = with lib; {
+      description = "ComfyUI IP-Adapter plus - IP-Adapter model support";
+      homepage = "https://github.com/cubiq/ComfyUI_IPAdapter_plus";
+      license = licenses.gpl3;
+    };
+  };
+
+  # comfyui-tooling-nodes - External Tooling nodes (required by krita-ai-diffusion)
+  tooling-nodes = pkgs.stdenv.mkDerivation {
+    pname = "comfyui-tooling-nodes";
+    version = versions.customNodes.tooling-nodes.version;
+
+    src = pkgs.fetchFromGitHub {
+      owner = versions.customNodes.tooling-nodes.owner;
+      repo = versions.customNodes.tooling-nodes.repo;
+      rev = versions.customNodes.tooling-nodes.rev;
+      hash = versions.customNodes.tooling-nodes.hash;
+    };
+
+    dontBuild = true;
+    dontConfigure = true;
+
+    installPhase = ''
+      runHook preInstall
+      mkdir -p $out
+      cp -r . $out/
+      runHook postInstall
+    '';
+
+    passthru.pythonDeps = ps: [ ];
+
+    meta = with lib; {
+      description = "ComfyUI External Tooling nodes - send/receive images and latent data";
+      homepage = "https://github.com/Acly/comfyui-tooling-nodes";
+      license = licenses.gpl3;
+    };
+  };
+
+  # comfyui-inpaint-nodes - Inpaint nodes (required by krita-ai-diffusion)
+  inpaint-nodes = pkgs.stdenv.mkDerivation {
+    pname = "comfyui-inpaint-nodes";
+    version = versions.customNodes.inpaint-nodes.version;
+
+    src = pkgs.fetchFromGitHub {
+      owner = versions.customNodes.inpaint-nodes.owner;
+      repo = versions.customNodes.inpaint-nodes.repo;
+      rev = versions.customNodes.inpaint-nodes.rev;
+      hash = versions.customNodes.inpaint-nodes.hash;
+    };
+
+    dontBuild = true;
+    dontConfigure = true;
+
+    installPhase = ''
+      runHook preInstall
+      mkdir -p $out
+      cp -r . $out/
+      runHook postInstall
+    '';
+
+    passthru.pythonDeps = ps: [ ];
+
+    meta = with lib; {
+      description = "ComfyUI Inpaint nodes - inpaint model support";
+      homepage = "https://github.com/Acly/comfyui-inpaint-nodes";
+      license = licenses.gpl3;
+    };
+  };
 in
 {
   inherit
@@ -472,5 +597,9 @@ in
     mmaudio
     pulid
     wanvideo
+    controlnet-aux
+    ipadapter-plus
+    tooling-nodes
+    inpaint-nodes
     ;
 }
