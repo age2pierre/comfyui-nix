@@ -372,11 +372,14 @@ lib.optionalAttrs useCuda {
     ];
     buildInputs = wheelBuildInputs ++ rocmLibs;
 
-    # These are provided by nixpkgs rocmPackages, not PyPI packages
-    postInstall = ''
-      for metadata in "$out/${final.python.sitePackages}"/torch-*.dist-info/METADATA; do
+    # Strip triton-rocm (provided by nixpkgs rocmPackages, not PyPI) and
+    # setuptools (build-only dep) from wheel METADATA. Must run in postPatch
+    # because pythonRuntimeDepsCheckHook runs before postInstall.
+    postPatch = ''
+      for metadata in ./*-*.dist-info/METADATA; do
         if [[ -f "$metadata" ]]; then
           sed -i '/^Requires-Dist: triton-rocm/d' "$metadata"
+          sed -i '/^Requires-Dist: setuptools/d' "$metadata"
         fi
       done
     '';
